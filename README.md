@@ -2,6 +2,14 @@
 
 A prototype of type-directed computing 
 
+## Blog series
+
+The ideas behind this repo, in order:
+
+1. [Simple Computer](https://www.limjungyoon.com/blog/simple-computer)
+2. [Type Substrate](https://www.limjungyoon.com/blog/type-substrate)
+3. [Unification and Planning as Type Search](https://www.limjungyoon.com/blog/type-system)
+
 ## Oct 18 — the world engine
 
 A world of typed things that you and an agent share. Tools gather around each
@@ -51,4 +59,10 @@ A pullback lens: shift perspective. Reindex the same data by a different context
     - Baking in a linear/affine resource discipline and explicit permit tokens. 
 - Planner + Heuristics tuned for human-scaled OS
     - Move towards A with type distance heuristics + caching + learned preferences (from brute force BFS or ReAct)
-    - Cheap enough to run on device 
+    - Cheap enough to run on device
+
+## Known limitations
+
+- **Rows are compared in field order.** `{x: Int, y: String}` and `{y: String, x: Int}` are not equal and do not unify.
+- **The `Top` rule in `unify` is symmetric.** `Top` unifies with any type on either side, so it acts as a wildcard, not as the top of a subtype order.
+- **`core/typesys/subtype.py` is a stub.** There is no working subtype check yet.
